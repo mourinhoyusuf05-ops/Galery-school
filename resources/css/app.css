@@ -1,0 +1,132 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Gotham SSm', 'Inter', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+        'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-brand-50: #eaf1fb;
+    --color-brand-100: #d6e5ff;
+    --color-brand-200: #b3d0ff;
+    --color-brand-300: #84b3ff;
+    --color-brand-400: #4d8dff;
+    --color-brand-500: #005fcd;
+    --color-brand-600: #005fcd;
+    --color-brand-700: #0048a0;
+    --color-brand-800: #003577;
+    --color-brand-900: #111216;
+    --color-brand-950: #050608;
+
+    --color-gold-200: #fff2a6;
+    --color-gold-300: #ffe45c;
+    --color-gold-400: #ffd500;
+    --color-gold-500: #e6bd00;
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+    }
+
+    ::selection {
+        background-color: var(--color-brand-200);
+        color: var(--color-brand-950);
+    }
+}
+
+@utility animate-fade-up {
+    animation: fade-up 0.45s ease-out both;
+}
+
+@utility no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------------------------------------------------------------------------
+ * Blocky / Roblox-inspired theme.
+ * Chunky rounded squares, thick outlines, hard shadows, bold contrast.
+ * Applied globally on <body class="toon">. No per-component rewrite needed.
+ * --------------------------------------------------------------------------- */
+@layer utilities {
+    body.toon {
+        background-color: #f2f3f5;
+        color: #15161a;
+    }
+
+    body.toon .rounded-3xl {
+        border-radius: 0.85rem !important;
+        border-width: 2px !important;
+        border-style: solid !important;
+        border-color: #0b0c0f !important;
+        box-shadow: 5px 5px 0 0 #0b0c0f !important;
+    }
+
+    body.toon .rounded-2xl {
+        border-radius: 0.65rem !important;
+    }
+
+    body.toon .rounded-xl {
+        border-radius: 0.5rem !important;
+    }
+
+    body.toon .rounded-full {
+        border-radius: 9999px !important;
+    }
+
+    body.toon .shadow-sm,
+    body.toon .shadow-md,
+    body.toon .shadow-lg,
+    body.toon .shadow-xl,
+    body.toon .shadow {
+        box-shadow: 4px 4px 0 0 #0b0c0f !important;
+    }
+
+    body.toon .border-slate-100,
+    body.toon .border-slate-200 {
+        border-color: #b8bec8 !important;
+    }
+
+    body.toon button,
+    body.toon [role="button"] {
+        border-radius: 0.65rem;
+        font-weight: 800;
+    }
+
+    body.toon input,
+    body.toon textarea,
+    body.toon select {
+        border-width: 2px !important;
+        border-color: #0b0c0f !important;
+        border-radius: 0.55rem !important;
+    }
+
+    body.toon input:focus,
+    body.toon textarea:focus,
+    body.toon select:focus {
+        outline: none !important;
+        box-shadow: 3px 3px 0 0 var(--color-brand-500) !important;
+    }
+
+    body.toon img {
+        border-radius: 0.5rem;
+    }
+}
